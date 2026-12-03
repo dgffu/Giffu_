@@ -21,6 +21,7 @@
       doc: '',
       phone: '',
       city: '',
+      uf: '',
     },
     items: [
       { id: cryptoId(), description: '', value: '' },
@@ -41,6 +42,7 @@
     benefDoc: document.getElementById('benef-doc'),
     benefPhone: document.getElementById('benef-phone'),
     benefCity: document.getElementById('benef-city'),
+    benefUf: document.getElementById('benef-uf'),
     itemsList: document.getElementById('items-list'),
     formTotal: document.getElementById('form-total'),
     filenamePreview: document.getElementById('filename-preview'),
@@ -262,6 +264,13 @@
     });
   }
 
+  function formatCityUF() {
+    const city = state.benef.city.trim();
+    const uf = state.benef.uf.trim();
+    if (city && uf) return `${city}, ${uf}`;
+    return city || uf;
+  }
+
   function renderPreview() {
     const issueBR = formatDateBR(state.issueDate);
     const genBR = formatDateBR(state.generationDate || state.issueDate || todayISO());
@@ -292,9 +301,10 @@
       els.pvBenefPhoneRow.classList.add('hidden');
     }
 
-    if (state.benef.city.trim()) {
+    const cityUf = formatCityUF();
+    if (cityUf) {
       els.pvBenefCityRow.classList.remove('hidden');
-      els.pvBenefCity.textContent = state.benef.city.trim();
+      els.pvBenefCity.textContent = cityUf;
     } else {
       els.pvBenefCityRow.classList.add('hidden');
     }
@@ -395,6 +405,10 @@
       if (saved.city) {
         state.benef.city = saved.city;
         els.benefCity.value = saved.city;
+      }
+      if (saved.uf) {
+        state.benef.uf = saved.uf;
+        els.benefUf.value = saved.uf;
       }
       setDocType('benef', state.benef.docType);
     } catch (_) {
@@ -549,8 +563,9 @@
       if (state.benef.phone.trim()) {
         drawKeyValueRow('Celular', state.benef.phone);
       }
-      if (state.benef.city.trim()) {
-        drawKeyValueRow('Cidade', state.benef.city);
+      const cityUf = formatCityUF();
+      if (cityUf) {
+        drawKeyValueRow('Cidade/UF', cityUf);
       }
       y += 6;
 
@@ -771,6 +786,11 @@
 
     els.benefCity.addEventListener('input', (e) => {
       state.benef.city = e.target.value;
+      renderPreview();
+    });
+
+    els.benefUf.addEventListener('change', (e) => {
+      state.benef.uf = e.target.value;
       renderPreview();
     });
 
