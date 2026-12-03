@@ -90,11 +90,11 @@
                 <div class="label-row">
                   <label for="payer-doc">Documento</label>
                   <div class="segmented" role="radiogroup" aria-label="Tipo de documento do pagador">
-                    <button type="button" class="seg-btn active" data-target="payer" data-type="CPF">CPF</button>
-                    <button type="button" class="seg-btn" data-target="payer" data-type="CNPJ">CNPJ</button>
+                    <button type="button" class="seg-btn" data-target="payer" data-type="CPF">CPF</button>
+                    <button type="button" class="seg-btn active" data-target="payer" data-type="CNPJ">CNPJ</button>
                   </div>
                 </div>
-                <input type="text" id="payer-doc" inputmode="numeric" placeholder="000.000.000-00" maxlength="18">
+                <input type="text" id="payer-doc" inputmode="numeric" placeholder="00.000.000/0000-00" maxlength="18">
               </div>
 
               <div class="field">
@@ -205,7 +205,7 @@
                 <span class="rc-value" id="pv-payer-name">—</span>
               </div>
               <div class="rc-row" id="pv-payer-doc-row">
-                <span class="rc-label" id="pv-payer-doc-label">CPF</span>
+                <span class="rc-label" id="pv-payer-doc-label">CNPJ</span>
                 <span class="rc-value" id="pv-payer-doc">—</span>
               </div>
               <div class="rc-row hidden" id="pv-payer-phone-row">

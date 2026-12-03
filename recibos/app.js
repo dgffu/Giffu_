@@ -11,7 +11,7 @@
     generationDate: '',
     payer: {
       name: '',
-      docType: 'CPF',
+      docType: 'CNPJ',
       doc: '',
       phone: '',
     },
@@ -701,7 +701,7 @@
     const today = todayISO();
     state.issueDate = today;
     state.generationDate = today;
-    state.payer = { name: '', docType: 'CPF', doc: '', phone: '' };
+    state.payer = { name: '', docType: 'CNPJ', doc: '', phone: '' };
     state.items = [{ id: cryptoId(), description: '', value: '' }];
 
     els.issueDate.value = today;
@@ -709,7 +709,7 @@
     els.payerName.value = '';
     els.payerDoc.value = '';
     els.payerPhone.value = '';
-    setDocType('payer', 'CPF');
+    setDocType('payer', 'CNPJ');
 
     renderItemInputs();
     renderPreview();
