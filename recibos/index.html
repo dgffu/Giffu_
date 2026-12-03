@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gerador de Recibos · Giffú</title>
+  <link rel="icon" type="image/x-icon" href="../source/favico.ico">
+  <script>
+    if (localStorage.getItem('giffu_theme') === 'light') {
+      document.documentElement.classList.add('light-mode');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <div class="brand-badge">
+        <i class="fas fa-file-invoice-dollar"></i>
+      </div>
+      <div class="brand-text">
+        <h1>Gerador de Recibos</h1>
+        <span>PDF em A4 · Fonte Outfit</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-theme" class="icon-btn" title="Alternar tema" aria-label="Alternar tema claro/escuro">
+        <i class="fas fa-sun"></i>
+      </button>
+      <button type="button" id="btn-reset" class="btn-secondary">
+        <i class="fas fa-rotate-left"></i>
+        <span>Limpar</span>
+      </button>
+      <button type="button" id="btn-print" class="btn-secondary" title="Imprimir ou salvar via navegador">
+        <i class="fas fa-print"></i>
+        <span>Imprimir</span>
+      </button>
+      <button type="button" id="btn-download" class="btn-primary">
+        <i class="fas fa-file-pdf"></i>
+        <span>Baixar PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Form -->
+    <section class="form-panel no-print" aria-label="Formulário do recibo">
+      <form id="receipt-form" autocomplete="off" novalidate>
+
+        <!-- Dados do recibo -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-calendar-day"></i> Dados do recibo</h2>
+          </div>
+          <div class="form-grid two-cols">
+            <div class="field">
+              <label for="issue-date">Data de emissão</label>
+              <input type="date" id="issue-date" required>
+            </div>
+            <div class="field">
+              <label for="generation-date">Data de geração <span class="opt">(rodapé)</span></label>
+              <input type="date" id="generation-date">
+            </div>
+          </div>
+        </div>
+
+        <!-- Dados do pagador -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-user"></i> Dados do pagador</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="payer-name">Nome / Razão Social</label>
+              <input type="text" id="payer-name" placeholder="Ex: Empresa Exemplo LTDA">
+            </div>
+
+            <div class="form-grid two-cols">
+              <div class="field">
+                <div class="label-row">
+                  <label for="payer-doc">Documento</label>
+                  <div class="segmented" role="radiogroup" aria-label="Tipo de documento do pagador">
+                    <button type="button" class="seg-btn active" data-target="payer" data-type="CPF">CPF</button>
+                    <button type="button" class="seg-btn" data-target="payer" data-type="CNPJ">CNPJ</button>
+                  </div>
+                </div>
+                <input type="text" id="payer-doc" inputmode="numeric" placeholder="000.000.000-00" maxlength="18">
+              </div>
+
+              <div class="field">
+                <label for="payer-phone">Celular / Telefone <span class="opt">(opcional)</span></label>
+                <input type="tel" id="payer-phone" inputmode="tel" placeholder="(00) 00000-0000" maxlength="15">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dados do beneficiário -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-user-check"></i> Dados do beneficiário</h2>
+            <button type="button" id="btn-save-beneficiary" class="chip-btn" title="Salvar dados do beneficiário neste navegador">
+              <i class="fas fa-bookmark"></i>
+              <span>Salvar padrão</span>
+            </button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="benef-name">Nome / Razão Social</label>
+              <input type="text" id="benef-name" placeholder="Ex: João da Silva">
+            </div>
+
+            <div class="form-grid two-cols">
+              <div class="field">
+                <div class="label-row">
+                  <label for="benef-doc">Documento</label>
+                  <div class="segmented" role="radiogroup" aria-label="Tipo de documento do beneficiário">
+                    <button type="button" class="seg-btn active" data-target="benef" data-type="CPF">CPF</button>
+                    <button type="button" class="seg-btn" data-target="benef" data-type="CNPJ">CNPJ</button>
+                  </div>
+                </div>
+                <input type="text" id="benef-doc" inputmode="numeric" placeholder="000.000.000-00" maxlength="18">
+              </div>
+
+              <div class="field">
+                <label for="benef-phone">Celular / Telefone <span class="opt">(opcional)</span></label>
+                <input type="tel" id="benef-phone" inputmode="tel" placeholder="(00) 00000-0000" maxlength="15">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="benef-city">Cidade <span class="opt">(opcional)</span></label>
+              <input type="text" id="benef-city" placeholder="Ex: São Bernardo do Campo - SP">
+            </div>
+          </div>
+        </div>
+
+        <!-- Serviço/Produto -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-list-ul"></i> Serviço / Produto</h2>
+            <button type="button" id="btn-add-item" class="chip-btn accent">
+              <i class="fas fa-plus"></i>
+              <span>Adicionar item</span>
+            </button>
+          </div>
+
+          <div id="items-list" class="items-list"></div>
+
+          <div class="total-bar">
+            <span>Valor total</span>
+            <strong id="form-total">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <!-- Mobile CTA -->
+        <div class="mobile-download-bar">
+          <button type="button" id="btn-download-mobile" class="btn-primary full">
+            <i class="fas fa-file-pdf"></i>
+            <span>Baixar PDF</span>
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Right Column: Live A4 Preview -->
+    <section class="preview-panel" aria-label="Pré-visualização do recibo">
+      <div class="preview-toolbar no-print">
+        <span class="preview-label"><i class="fas fa-eye"></i> Pré-visualização (A4)</span>
+        <span id="filename-preview" class="filename-pill">Recibo.pdf</span>
+      </div>
+
+      <div class="preview-stage">
+        <article id="receipt-sheet" class="receipt-sheet">
+          <h1 class="rc-title">Recibo de Pagamento</h1>
+
+          <!-- Dados do recibo -->
+          <section class="rc-section">
+            <h2 class="rc-section-title">Dados do recibo</h2>
+            <div class="rc-table">
+              <div class="rc-row">
+                <span class="rc-label">Data de emissão</span>
+                <span class="rc-value" id="pv-issue-date">—</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dados do pagador -->
+          <section class="rc-section">
+            <h2 class="rc-section-title">Dados do pagador</h2>
+            <div class="rc-table">
+              <div class="rc-row">
+                <span class="rc-label">Nome</span>
+                <span class="rc-value" id="pv-payer-name">—</span>
+              </div>
+              <div class="rc-row" id="pv-payer-doc-row">
+                <span class="rc-label" id="pv-payer-doc-label">CPF</span>
+                <span class="rc-value" id="pv-payer-doc">—</span>
+              </div>
+              <div class="rc-row hidden" id="pv-payer-phone-row">
+                <span class="rc-label">Celular</span>
+                <span class="rc-value" id="pv-payer-phone"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dados do beneficiário -->
+          <section class="rc-section">
+            <h2 class="rc-section-title">Dados do beneficiário</h2>
+            <div class="rc-table">
+              <div class="rc-row">
+                <span class="rc-label">Nome</span>
+                <span class="rc-value" id="pv-benef-name">—</span>
+              </div>
+              <div class="rc-row" id="pv-benef-doc-row">
+                <span class="rc-label" id="pv-benef-doc-label">CPF</span>
+                <span class="rc-value" id="pv-benef-doc">—</span>
+              </div>
+              <div class="rc-row hidden" id="pv-benef-phone-row">
+                <span class="rc-label">Celular</span>
+                <span class="rc-value" id="pv-benef-phone"></span>
+              </div>
+              <div class="rc-row hidden" id="pv-benef-city-row">
+                <span class="rc-label">Cidade</span>
+                <span class="rc-value" id="pv-benef-city"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Serviço/Produto -->
+          <section class="rc-section">
+            <h2 class="rc-section-title">Serviço/Produto</h2>
+            <div class="rc-items-header">Descrição</div>
+            <div id="pv-items" class="rc-table"></div>
+            <div class="rc-total-line">
+              <strong>Valor total:</strong> <span id="pv-total">R$ 0,00</span>
+            </div>
+          </section>
+
+          <!-- Declaração -->
+          <p class="rc-declaration" id="pv-declaration"></p>
+
+          <!-- Assinatura -->
+          <div class="rc-signature">
+            <div class="rc-signature-line"></div>
+            <div class="rc-signature-text" id="pv-signature">—</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
