@@ -490,19 +490,13 @@
         }
       };
 
-      const drawDivider = (yPos) => {
-        doc.setDrawColor(229, 231, 235);
-        doc.setLineWidth(0.28);
-        doc.line(marginX, yPos, pageW - marginX, yPos);
-      };
-
       const drawSectionTitle = (title) => {
         ensureSpace(16);
         doc.setFont('Outfit', 'bold');
         doc.setFontSize(12);
         doc.setTextColor(17, 17, 17);
         doc.text(title, marginX, y);
-        y += 7;
+        y += 6.5;
       };
 
       const drawKeyValueRow = (label, value) => {
@@ -514,7 +508,7 @@
         const valLines = doc.splitTextToSize(safeVal, maxValWidth);
         const rowHeight = Math.max(valLines.length * 4.8, 5.2);
 
-        ensureSpace(rowHeight + 4);
+        ensureSpace(rowHeight + 3);
 
         doc.setTextColor(31, 41, 55);
         doc.text(label, marginX, y);
@@ -524,9 +518,7 @@
           doc.text(line, pageW - marginX, y + idx * 4.8, { align: 'right' });
         });
 
-        y += rowHeight - 2.2;
-        drawDivider(y);
-        y += 5.4;
+        y += rowHeight + 1.6;
       };
 
       // 1. Title
@@ -568,9 +560,7 @@
       doc.setFontSize(10.5);
       doc.setTextColor(17, 17, 17);
       doc.text('Descrição', marginX, y);
-      y += 2.8;
-      drawDivider(y);
-      y += 5.6;
+      y += 6.2;
 
       const filledItems = state.items.filter(
         (i) => i.description.trim() || parseCurrency(i.value) > 0
@@ -588,7 +578,7 @@
         const descLines = doc.splitTextToSize(descText, maxDescWidth);
         const rowHeight = Math.max(descLines.length * 4.8, 5.2);
 
-        ensureSpace(rowHeight + 4);
+        ensureSpace(rowHeight + 3);
 
         doc.setTextColor(31, 41, 55);
         descLines.forEach((line, idx) => {
@@ -598,9 +588,7 @@
         doc.setTextColor(17, 17, 17);
         doc.text(valText, pageW - marginX, y, { align: 'right' });
 
-        y += rowHeight - 2.2;
-        drawDivider(y);
-        y += 5.4;
+        y += rowHeight + 1.6;
       });
 
       // Valor total
@@ -631,13 +619,29 @@
       doc.setTextColor(31, 41, 55);
       const declLines = doc.splitTextToSize(declaration, 146);
 
-      ensureSpace(declLines.length * 5 + 32);
+      const disclaimer =
+        'Documento gerado de forma independente, sendo de total responsabilidade das partes envolvidas ' +
+        'a conferência dos dados, valores e declarações nele contidas.';
+      doc.setFontSize(9);
+      const discLines = doc.splitTextToSize(disclaimer, 146);
+
+      ensureSpace(declLines.length * 5 + discLines.length * 4.5 + 36);
+
+      doc.setFontSize(10);
+      doc.setTextColor(31, 41, 55);
       declLines.forEach((line, idx) => {
         doc.text(line, pageW / 2, y + idx * 5, { align: 'center' });
       });
 
+      y += declLines.length * 5 + 5;
+      doc.setFontSize(9);
+      doc.setTextColor(75, 85, 99);
+      discLines.forEach((line, idx) => {
+        doc.text(line, pageW / 2, y + idx * 4.5, { align: 'center' });
+      });
+
       // 7. Assinatura
-      y += declLines.length * 5 + 24;
+      y += discLines.length * 4.5 + 22;
       ensureSpace(16);
 
       const sigLineW = 70;
