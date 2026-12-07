@@ -618,7 +618,14 @@ button, input, select, textarea {
 .ag-body {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
+}
+
+.ag-block-divider {
+  border: none;
+  border-top: 1px solid #d1d5db;
+  margin: 18px 0;
+  width: 100%;
 }
 
 .ag-section-title {
