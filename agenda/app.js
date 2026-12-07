@@ -528,11 +528,7 @@
 
   async function handleExportPDF() {
     const passphrase = els.authKey.value;
-    if (!passphrase) {
-      els.authKey.focus();
-      showToast('Digite a senha para gerar o PDF.');
-      return;
-    }
+    if (!passphrase) return;
 
     if (!window.jspdf || !window.jspdf.jsPDF) {
       showToast('Biblioteca de PDF indisponível.');
@@ -555,13 +551,10 @@
       showToast(`PDF gerado: ${filename}`);
     } catch (err) {
       if (err && (err.name === 'OperationError' || err.message === 'EMPTY_KEY')) {
-        els.authKey.focus();
-        els.authKey.select();
-        showToast('Senha incorreta.');
-      } else {
-        console.error('Erro ao gerar PDF:', err);
-        showToast('Erro ao gerar PDF.');
+        return;
       }
+      console.error('Erro ao gerar PDF:', err);
+      showToast('Erro ao gerar PDF.');
     } finally {
       buttons.forEach((b) => {
         if (b) b.disabled = false;
