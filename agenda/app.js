@@ -13,7 +13,7 @@
   };
 
   const VIDEO_ROLES = ['Cinegrafista', 'Editor', 'Assistente', 'Outro'];
-  const PHOTO_ROLES = ['Fotógrafo', 'Cinegrafista', 'Editor', 'Assistente', 'Outro'];
+  const PHOTO_ROLES = ['Fotógrafo(a)', 'Cinegrafista', 'Editor', 'Assistente', 'Outro'];
 
   const state = {
     segment: 'GIFFÚ Studio',
@@ -788,7 +788,7 @@
     });
 
     els.btnAddPhoto.addEventListener('click', () => {
-      state.photoTeam.push(createMember('Fotógrafo'));
+      state.photoTeam.push(createMember('Fotógrafo(a)'));
       renderTeamList('photo');
       renderPreview();
     });
