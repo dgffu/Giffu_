@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Agenda de Casamento · Giffú</title>
+  <link rel="icon" type="image/x-icon" href="../source/favico.ico">
+  <script>
+    if (localStorage.getItem('giffu_theme') === 'light') {
+      document.documentElement.classList.add('light-mode');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <div class="brand-badge">
+        <i class="fas fa-calendar-check"></i>
+      </div>
+      <div class="brand-text">
+        <h1>Agenda da Equipe</h1>
+        <span>Briefing de Casamento · PDF em A4</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-theme" class="icon-btn" title="Alternar tema" aria-label="Alternar tema claro/escuro">
+        <i class="fas fa-sun"></i>
+      </button>
+      <button type="button" id="btn-reset" class="btn-secondary">
+        <i class="fas fa-rotate-left"></i>
+        <span>Limpar</span>
+      </button>
+      <button type="button" id="btn-download" class="btn-primary">
+        <i class="fas fa-file-pdf"></i>
+        <span>Baixar PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Form -->
+    <section class="form-panel no-print" aria-label="Formulário da agenda">
+      <form id="agenda-form" autocomplete="off" novalidate>
+
+        <!-- Projeto & Segmento -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-clapperboard"></i> Projeto</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Segmento</label>
+              <div class="radio-group" role="radiogroup" aria-label="Segmento">
+                <label class="radio-pill">
+                  <input type="radio" name="segment" value="GIFFÚ Studio" checked>
+                  <span>GIFFÚ Studio</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="segment" value="Giffú Film">
+                  <span>Giffú Film</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="segment" value="">
+                  <span>Branco</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-grid project-date-cols">
+              <div class="field">
+                <label for="project-name">Nome do Projeto</label>
+                <input type="text" id="project-name" placeholder="Ex: Caroline & Victor">
+              </div>
+
+              <div class="field">
+                <label for="event-date">Data</label>
+                <input type="date" id="event-date">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Equipe de Vídeo -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-video"></i> Equipe de Vídeo</h2>
+            <button type="button" id="btn-add-video" class="chip-btn accent">
+              <i class="fas fa-plus"></i>
+              <span>Add</span>
+            </button>
+          </div>
+          <div id="video-team-list" class="team-list"></div>
+          <p id="video-team-empty" class="empty-hint">Nenhum profissional adicionado.</p>
+        </div>
+
+        <!-- Equipe de Fotografia -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-camera"></i> Equipe de Fotografia</h2>
+            <button type="button" id="btn-add-photo" class="chip-btn accent">
+              <i class="fas fa-plus"></i>
+              <span>Add</span>
+            </button>
+          </div>
+          <div id="photo-team-list" class="team-list"></div>
+          <p id="photo-team-empty" class="empty-hint">Nenhum profissional adicionado.</p>
+        </div>
+
+        <!-- Cerimônia & Recepção -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-ring"></i> Cerimônia &amp; Recepção</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-grid two-cols">
+              <div class="field">
+                <label for="ceremony-time">Horário da Cerimônia / Convite</label>
+                <input type="time" id="ceremony-time">
+              </div>
+              <div class="field">
+                <label for="reception-time">Horário da Recepção</label>
+                <input type="time" id="reception-time">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ceremony-address">Endereço da Cerimônia</label>
+              <input type="text" id="ceremony-address" placeholder="Ex: Igreja / Espaço, rua, número, bairro">
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalhes & Direção -->
+        <div class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-clipboard-list"></i> Detalhes &amp; Direção</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="advisory">Assessoria ou Marketing</label>
+              <input type="text" id="advisory" placeholder="Nome / contato da assessoria ou marketing">
+            </div>
+
+            <div class="field">
+              <label for="essential-material">Material Indispensável</label>
+              <textarea id="essential-material" rows="3" placeholder="Equipamentos, lentes, áudio, cenas ou itens obrigatórios..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="client-style">Estilo do Cliente</label>
+              <textarea id="client-style" rows="3" placeholder="Referências visuais, ritmo, preferências dos noivos..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Autorização para geração -->
+        <div class="card auth-card">
+          <div class="form-grid auth-cols">
+            <div class="field">
+              <input type="password" id="auth-key" autocomplete="off" spellcheck="false" aria-label="Código de autorização">
+            </div>
+            <button type="button" id="btn-download-bottom" class="btn-primary full">
+              <i class="fas fa-lock"></i>
+              <span>Gerar PDF</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Right Column: Live A4 Preview -->
+    <section class="preview-panel" aria-label="Pré-visualização do PDF">
+      <div class="preview-toolbar no-print">
+        <span class="preview-label"><i class="fas fa-eye"></i> Pré-visualização (A4)</span>
+        <span id="filename-preview" class="filename-pill">Agenda.pdf</span>
+      </div>
+
+      <div class="preview-stage">
+        <article id="agenda-sheet" class="agenda-sheet">
+          <h1 id="pv-header" class="ag-header hidden"></h1>
+
+          <div id="pv-body" class="ag-body"></div>
+
+          <div id="pv-empty" class="ag-empty">
+            Preencha qualquer campo à esquerda para visualizar o PDF.
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
