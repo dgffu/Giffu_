@@ -13,7 +13,7 @@
   };
 
   const VIDEO_ROLES = ['Cinegrafista', 'Editor', 'Assistente', 'Outro'];
-  const PHOTO_ROLES = ['Fotógrafo(a)', 'Cinegrafista', 'Editor', 'Assistente', 'Outro'];
+  const PHOTO_ROLES = ['Fotógrafo(a)', 'Editor', 'Assistente', 'Outro'];
 
   const state = {
     segment: 'GIFFÚ Studio',
