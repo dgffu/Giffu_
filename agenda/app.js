@@ -51,6 +51,8 @@
     btnAddVideo: document.getElementById('btn-add-video'),
     btnAddPhoto: document.getElementById('btn-add-photo'),
     btnReset: document.getElementById('btn-reset'),
+    btnCopyWa: document.getElementById('btn-copy-wa'),
+    btnCopyWaBottom: document.getElementById('btn-copy-wa-bottom'),
     btnDownload: document.getElementById('btn-download'),
     btnDownloadBottom: document.getElementById('btn-download-bottom'),
     btnTheme: document.getElementById('btn-theme'),
@@ -449,6 +451,112 @@
   }
 
   // ==========================================================================
+  // WHATSAPP FORMATTER & CLIPBOARD COPY
+  // ==========================================================================
+
+  function buildWhatsAppText() {
+    const data = serializeData();
+    const out = [];
+
+    const headerParts = [data.projectName, data.dateBR, data.segment].filter(Boolean);
+    if (headerParts.length) {
+      out.push(`*${headerParts.join(' | ')}*`);
+    }
+
+    const formatTeamBlock = (title, members) => {
+      if (!members.length) return '';
+      const lines = [`*${title}*`];
+      members.forEach((m, idx) => {
+        if (idx > 0) lines.push('');
+        if (m.role && m.name) {
+          lines.push(`*${m.role}* — ${m.name}`);
+        } else if (m.role) {
+          lines.push(`*${m.role}*`);
+        } else if (m.name) {
+          lines.push(`*${m.name}*`);
+        }
+
+        m.locations.forEach((loc) => {
+          const segs = [];
+          if (loc.time) segs.push(`Chegada *${loc.time}*`);
+          if (loc.place && loc.address) segs.push(`${loc.place} — ${loc.address}`);
+          else if (loc.place) segs.push(loc.place);
+          else if (loc.address) segs.push(loc.address);
+
+          if (segs.length) lines.push(`• ${segs.join(' · ')}`);
+        });
+      });
+      return lines.join('\n');
+    };
+
+    const blocks = [];
+    const videoBlock = formatTeamBlock('Equipe de Vídeo', data.videoTeam);
+    if (videoBlock) blocks.push(videoBlock);
+
+    const photoBlock = formatTeamBlock('Equipe de Fotografia', data.photoTeam);
+    if (photoBlock) blocks.push(photoBlock);
+
+    const otherParts = [];
+
+    if (data.ceremonyTime || data.ceremonyAddress || data.receptionTime || data.receptionAddress) {
+      const evLines = ['*Cerimônia & Recepção*'];
+      if (data.ceremonyTime) evLines.push(`Horário da Cerimônia / Convite: *${data.ceremonyTime}*`);
+      if (data.ceremonyAddress) evLines.push(`Endereço da Cerimônia: ${data.ceremonyAddress}`);
+      if (data.receptionTime) evLines.push(`Horário da Recepção: *${data.receptionTime}*`);
+      if (data.receptionAddress) evLines.push(`Endereço da Recepção: ${data.receptionAddress}`);
+      otherParts.push(evLines.join('\n'));
+    }
+
+    if (data.advisory) {
+      otherParts.push(`*Assessoria / Marketing*\n${data.advisory}`);
+    }
+
+    if (data.essentialMaterial) {
+      otherParts.push(`*Material Indispensável*\n${data.essentialMaterial}`);
+    }
+
+    if (data.clientStyle) {
+      otherParts.push(`*Estilo do Cliente*\n${data.clientStyle}`);
+    }
+
+    if (otherParts.length) {
+      blocks.push(otherParts.join('\n\n'));
+    }
+
+    if (blocks.length) {
+      out.push(blocks.join('\n\n───────────────\n\n'));
+    }
+
+    return out.join('\n\n').trim();
+  }
+
+  async function copyForWhatsApp() {
+    const text = buildWhatsAppText();
+    if (!text) {
+      showToast('Preencha algum campo antes de copiar.');
+      return;
+    }
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast('Copiado para o WhatsApp!');
+    } catch (_) {
+      showToast('Não foi possível copiar para a área de transferência.');
+    }
+  }
+
+  // ==========================================================================
   // CRYPTOGRAPHIC UNLOCK & PDF GENERATION
   // ==========================================================================
 
@@ -692,6 +800,8 @@
       }
     });
 
+    els.btnCopyWa.addEventListener('click', copyForWhatsApp);
+    els.btnCopyWaBottom.addEventListener('click', copyForWhatsApp);
     els.btnDownload.addEventListener('click', handleExportPDF);
     els.btnDownloadBottom.addEventListener('click', handleExportPDF);
     els.btnReset.addEventListener('click', resetForm);
