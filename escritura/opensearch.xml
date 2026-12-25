@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Escritura</ShortName>
+  <Description>Buscar passagens bíblicas no Escritura</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="32" height="32" type="image/svg+xml">https://giffu.com.br/escritura/favicon.svg</Image>
+  <Url type="text/html" method="get" template="https://giffu.com.br/escritura/?q={searchTerms}" />
+</OpenSearchDescription>

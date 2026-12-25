@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="search" type="application/opensearchdescription+xml" title="Escritura" href="./opensearch.xml" />
+    <title>Escritura.</title>
+    <script>
+      try {
+        const raw = localStorage.getItem('biblio:prefs');
+        const theme = raw ? JSON.parse(raw)?.theme : null;
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    </script>
+    
+    <meta name="description" content="Leitura, busca rápida, comparação de traduções, marcações e comentários bíblicos — Projeto Biblio.">
+    <link rel="icon" href="./favicon.svg">
+    <meta property="og:title" content="Escritura.">
+    <meta property="og:description" content="Leitura, busca rápida, comparação de traduções, marcações e comentários bíblicos — Projeto Biblio.">
+    <script type="module" crossorigin src="/escritura/assets/index-C19WufJl.js"></script>
+    <link rel="stylesheet" crossorigin href="/escritura/assets/index-CP1xdMGY.css">
+  </head>
+  <body>
+    
+    <div id="root"></div>
+    
+  </body>
+</html>

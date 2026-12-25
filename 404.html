@@ -9,6 +9,14 @@
       if (typeof window !== 'undefined' && window.location && window.location.pathname) {
         var p = window.location.pathname;
 
+        // SPA fallback para /escritura/* (ex: /escritura/jo/3/16 -> /escritura/?p=/jo/3/16)
+        if (p.toLowerCase().indexOf('/escritura/') === 0) {
+          var sub = p.slice('/escritura'.length);
+          var qs = window.location.search ? '&' + window.location.search.slice(1) : '';
+          window.location.replace('/escritura/?p=' + encodeURIComponent(sub) + qs + window.location.hash);
+          return;
+        }
+
         if (p.endsWith('/') && p.length > 1) {
           var clean = p.replace(/\/+$/, '');
           var valid = ['/privacidade', '/termos', '/about', '/ferramentas', '/marcas', '/motion', '/eventos', '/downloads', '/admin'];
